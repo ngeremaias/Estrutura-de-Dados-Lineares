@@ -4,7 +4,7 @@
 
 
 public class PilhasColoridas<T> {
-    private T[] dados; // Array que guarda os elementos. T é genérico: a pilha pode guardar Integer, String, ou qualquer tipo.
+    private T[] dados; // Array que guarda os elementos. T é genérico (representa o topo): a pilha pode guardar Integer, String, ou qualquer tipo.
     private int topoVermelho; // Índice do próximo local livre para a pilha vermelha (começa em 0, cresce para a direita).
     private int topoPreto; // Índice do próximo local livre para a pilha preta (começa no final do array, cresce para a esquerda).
     private static final int CAPACIDADE_INICIAL = 10; // tamanho mínimo inicial do array.
@@ -20,6 +20,7 @@ public class PilhasColoridas<T> {
         if (isCheio()) expandir(); // Verifica se não há espaço (isCheio()); se estiver cheio, chama expandir() para dobrar o array.
         dados[topoVermelho++] = item; // operador post-incremento: coloca em dados[topoVermelho] e depois soma 1 a topoVermelho. Isso faz o topo apontar para o próximo espaço livre.
     }
+    
 
     public T popVermelho() {
         if (isEmptyVermelho()) throw new IllegalStateException("Pilha vermelha vazia!"); // Verifica se a pilha vermelha está vazia; se sim, lança um erro (exceção).
