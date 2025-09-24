@@ -64,11 +64,15 @@ public class PilhasColoridas<T> {
     private boolean isCheio() {
         return topoVermelho > topoPreto;
     }
-
+    // topoVermelho já é o número de elementos vermelhos (porque começa em 0 e cresce)
+    // dados.length - 1 - topoPreto é o número de elementos pretos (por conta de como topoPreto é mantido).
+    //Soma dá total de elementos em ambas as pilhas.
     private int tamanhoTotal() {
         return topoVermelho + (dados.length - 1 - topoPreto);
     }
-
+    // cria um novo array com o dobro do tamanho, copia os elementos vermelhos para o começo (na mesma ordem) e copia os elementos pretos para o final do novo array (mantendo a ordem de topo).
+    // j percorre o final do novo array para posicionar os elementos pretos no mesmo layout (do topo em direção esquerda).
+    // Após copiar, ajusta topoPreto para apontar ao próximo índice livre apropriado no array novo.
     @SuppressWarnings("unchecked")
     private void expandir() {
         int novaCapacidade = dados.length * 2;
@@ -86,7 +90,7 @@ public class PilhasColoridas<T> {
         topoPreto = j;
         dados = novo;
     }
-
+    // cria um array menor (metade do atual, mas não menor que a inicial), copia as duas pilhas mantendo o mesmo layout (vermelho no começo, preto no fim), e ajusta topoPreto.
     @SuppressWarnings("unchecked")
     private void reduzirSeNecessario() {
         int tamanho = tamanhoTotal();
@@ -107,7 +111,8 @@ public class PilhasColoridas<T> {
             dados = novo;
         }
     }
-
+    // Retorna a capacidade atual do array
+    //(útil para ver quando ocorreu expansão/redução).
     public int capacidade() {
         return dados.length;
     }
